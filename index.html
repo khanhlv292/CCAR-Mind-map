@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>CCAR-P Mind Map</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" id="homeButton" type="button" aria-label="Go to learning">
+        <span class="brand-mark">C</span>
+        <span>
+          <strong>CCAR-P</strong>
+          <small>Architect mind map</small>
+        </span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button type="button" class="active" data-app-view="study" aria-current="page">Learn & review</button>
+        <button type="button" data-app-view="mock">Mock Test</button>
+      </nav>
+
+      <div class="top-actions">
+        <label class="search">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search 39 principles" />
+        </label>
+        <div class="language-switch" aria-label="Language">
+          <button type="button" class="active" data-lang="en">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="studyLayout" class="study-layout">
+        <aside class="sidebar">
+        <div class="progress-card">
+          <div class="progress-copy">
+            <span id="progressLabel">0 of 39 understood</span>
+            <strong id="progressPercent">0%</strong>
+          </div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+
+        <nav class="domain-list" id="domainList" aria-label="Exam domains"></nav>
+        </aside>
+
+        <section class="workspace">
+        <div class="map-toolbar">
+          <div>
+            <span class="eyebrow" id="viewEyebrow">Learning map</span>
+            <h1 id="viewTitle">How CCAR-P fits together</h1>
+          </div>
+          <button class="mode-button" id="modeButton" type="button">Show principles</button>
+        </div>
+
+        <div id="mapView" class="map-view">
+          <svg id="mapLinks" aria-hidden="true"></svg>
+          <button class="root-node" id="rootNode" type="button">
+            <span>CCAR-P</span>
+            <small id="rootSubtitle">39 principles · 7 domains</small>
+          </button>
+          <div id="domainNodes" class="domain-nodes"></div>
+          <div class="learning-flow" id="learningFlow" aria-label="Recommended learning flow">
+            <div><span>D1 + D3</span><small data-flow="first">Design & integrate</small></div>
+            <b>→</b>
+            <div><span>D2 + D4</span><small data-flow="second">Prompt & measure</small></div>
+            <b>→</b>
+            <div><span>D5</span><small data-flow="third">Govern the system</small></div>
+            <b>→</b>
+            <div><span>D6 + D7</span><small data-flow="fourth">Deliver & operate</small></div>
+          </div>
+        </div>
+
+        <div id="principleView" class="principle-view" hidden></div>
+        </section>
+      </div>
+
+      <section id="mockTestView" class="mock-test-view" hidden></section>
+    </main>
+
+    <aside id="detailPanel" class="detail-panel" aria-hidden="true">
+      <button class="close-panel" id="closePanel" type="button" aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+      <span>Independent study aid · verify blueprints and policies with Anthropic</span>
+      <a id="sourceLink" href="https://certprep.practica.asia/ccar-p/knowledge" target="_blank" rel="noreferrer">Source</a>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
